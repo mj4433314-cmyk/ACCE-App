@@ -64,7 +64,7 @@
 .profit-line .progress{
   flex:1 1 auto!important;
   width:auto!important;
-  height:11px!important;
+  height:12px!important;
   min-width:0!important;
   border-radius:99px!important;
   background:repeating-linear-gradient(135deg,#2e76c8 0,#2e76c8 8px,#ffffff 8px,#ffffff 21px)!important;
@@ -77,13 +77,14 @@
 }
 .profit-line .progress i{
   position:absolute!important;
-  top:0!important;
+  top:-1px!important;
   right:0!important;
   display:block!important;
-  height:100%!important;
-  width:0!important;
-  border-radius:99px!important;
-  background:#2e76c8!important;
+  height:calc(100% + 2px)!important;
+  width:0;
+  border-radius:0 99px 99px 0!important;
+  background:linear-gradient(90deg,#4d52c6 0,#3a40b0 45%,#2d33a2 100%)!important;
+  clip-path:polygon(11px 0,100% 0,100% 100%,0 100%);
   opacity:1!important;
   z-index:2!important;
   transition:width .25s ease!important;
@@ -537,6 +538,7 @@ const APP_SETTINGS = { balance: 0, topUp: 0, topUpId: "" };
     const st=readStats();
     let html='<div style="width:100%;max-width:520px;margin:0 auto;padding:4px 2px 24px;text-align:right;box-sizing:border-box">';
     html+=card("bal","الرصيد (الأرباح)",window.acceGetBalance?window.acceGetBalance():0,"storeSave('bal')");
+    html+=card("max","الرقم الأعلى للشريط (الهدف)",window.acceGetBarMax?window.acceGetBarMax():1000,"storeSave('max')");
     STAT_DEFS.forEach(d=>{const el=statCell(d);html+=card(d.id,d.label,st[d.id]!==undefined?st[d.id]:(el?el.textContent:0),"storeSave('"+d.id+"')")});
     return html+'</div>';
   };
@@ -547,6 +549,9 @@ const APP_SETTINGS = { balance: 0, topUp: 0, topUpId: "" };
     if(id==="bal"){
       if(!(window.acceSetBalance&&window.acceSetBalance(v)))return;
       cur.textContent=window.acceGetBalance();
+    }else if(id==="max"){
+      if(!(v>0&&window.acceSetBarMax&&window.acceSetBarMax(v))){msg.style.color="#d33";msg.textContent="اكتب رقماً أكبر من 0.";return}
+      cur.textContent=window.acceGetBarMax();
     }else{
       const d=STAT_DEFS.find(x=>x.id===id),st=readStats();
       st[id]=String(v);
@@ -630,6 +635,10 @@ const APP_SETTINGS = { balance: 0, topUp: 0, topUpId: "" };
  const REC='acce_demo_withdrawals_v2', WAL='acce_trc20_wallet_v1';
  const initial=Math.max(0,Number(APP_SETTINGS.balance)||0);
  const BAL='acce_balance_v2', TOP='acce_topup_id_v1';
+ const BARMAX='acce_bar_max_v1';
+ function barMax(){try{const m=Number(localStorage.getItem(BARMAX));return isFinite(m)&&m>0?m:1000}catch(e){return 1000}}
+ window.acceGetBarMax=function(){return String(barMax())};
+ window.acceSetBarMax=function(a){a=Number(a);if(!isFinite(a)||a<=0)return false;try{localStorage.setItem(BARMAX,String(a))}catch(e){}update(currentBalance);return true};
  let startBalance=initial;
  try{const sv=localStorage.getItem(BAL);if(sv!==null&&sv!==''&&isFinite(Number(sv)))startBalance=Math.max(0,Number(sv));
   const tid=String(APP_SETTINGS.topUpId||'').trim(),tup=Number(APP_SETTINGS.topUp)||0;
@@ -637,7 +646,7 @@ const APP_SETTINGS = { balance: 0, topUp: 0, topUpId: "" };
  }catch(e){}
  let currentBalance=startBalance;
  function fmt(v){return (Math.round(v*100)/100).toFixed(2).replace(/\.00$/,'')}
- function update(v){v=Math.max(0,Number(v)||0);currentBalance=v;try{localStorage.setItem(BAL,String(v))}catch(e){}const p=document.querySelector('.profit');if(p)p.textContent=fmt(v);const b=document.querySelector('.progress i');if(b){const pct=Math.max(0,Math.min(100,(v/999)*100));b.style.width=pct.toFixed(2)+'%';b.style.right='0';}const d=document.getElementById('demoBalance');if(d)d.textContent=fmt(v)+' USDT';}
+ function update(v){v=Math.max(0,Number(v)||0);currentBalance=v;try{localStorage.setItem(BAL,String(v))}catch(e){}const p=document.querySelector('.profit');if(p)p.textContent=fmt(v);const mx=document.querySelector('.profit-max');if(mx)mx.textContent=String(barMax());const b=document.querySelector('.progress i');if(b){const pct=Math.max(0,Math.min(100,(v/barMax())*100));b.style.width=pct.toFixed(2)+'%';b.style.right='0';}const d=document.getElementById('demoBalance');if(d)d.textContent=fmt(v)+' USDT';}
  function num(){return currentBalance}
  function recs(){try{return JSON.parse(localStorage.getItem(REC)||'[]')}catch(e){return[]}}
  function render(){update(num());const w=document.getElementById('demoWalletBox');if(w)w.textContent=localStorage.getItem(WAL)||'لم يتم حفظ عنوان بعد';const box=document.getElementById('demoRecords');if(box){const rs=recs();box.innerHTML=rs.length?rs.map(r=>'<div class="demo-record"><div class="tx">'+(r.tx||'tx'+String(Date.now()).slice(0,17))+'</div><div class="amount">'+r.amount+' USDT</div><div class="date">'+(r.date||'')+'</div><div class="status">Complete</div></div>').join(''):'<div class="demo-empty">لا توجد سحوبات بعد</div>';}}

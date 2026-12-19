@@ -1,0 +1,741 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تسجيل الدخول - ACCE</title><style>#acceAuth{position:fixed;inset:0;z-index:999999;display:none;overflow:auto;background:#fff;font-family:Arial,"Segoe UI",sans-serif}
+#acceAuth.show{display:block}
+.acce-auth-page{min-height:100vh;padding-bottom:28px;background:
+linear-gradient(55deg,transparent 0 10%,rgba(211,225,244,.55) 10.3% 19%,transparent 19.3% 46%,rgba(211,225,244,.55) 46.3% 55%,transparent 55.3% 100%),
+linear-gradient(125deg,#fff 0 58%,#f4f8ff 58.5% 75%,#9ccdf1 75.5% 100%);}
+.acce-auth-head{height:108px;padding:20px 8vw 10px;display:flex;justify-content:space-between;align-items:flex-start;direction:ltr}
+.acce-logo{font-size:38px;font-weight:900;color:#1262c9;letter-spacing:-2px}
+.acce-head-actions{display:flex;align-items:center;gap:18px}
+.acce-flag-head{width:45px;height:45px;border-radius:50%;border:2px solid #fff;background:#fff;box-shadow:0 1px 5px #777;font-size:25px;cursor:pointer}
+.acce-refresh{font-size:34px;cursor:pointer;color:#111;line-height:1}
+.acce-auth-title{font-size:39px;font-weight:800;margin:42px 8vw 30px;direction:ltr;text-align:left}
+.acce-auth-title.ar{direction:rtl;text-align:right}
+.acce-card{margin:0 7.8vw;background:rgba(220,233,250,.82);border-radius:27px;padding:30px 27px 28px}
+.acce-screen{display:none}.acce-screen.active{display:block}
+.acce-label{display:block;font-size:19px;font-weight:700;margin:0 0 11px}
+.acce-group{margin-bottom:27px}
+.acce-field{width:100%;height:61px;border:0;border-radius:7px;background:#fff;padding:0 18px;font-size:18px;outline:none;color:#222}
+.acce-field::placeholder{color:#aaa}
+.acce-phone{display:flex;align-items:center;direction:ltr;background:#fff;border-radius:7px;height:61px;padding:0 10px 0 18px}
+.acce-code{height:50px;border:0;background:#fff;font-size:18px;cursor:pointer;min-width:108px;direction:ltr}
+.acce-phone input{flex:1;border:0;outline:0;font-size:18px;min-width:0;background:transparent;direction:ltr}
+.acce-pass{position:relative}.acce-pass .acce-field{padding-right:62px;direction:ltr;text-align:left}
+.acce-eye{position:absolute;right:19px;top:50%;transform:translateY(-50%);width:27px;height:18px;border:3px solid #111;border-radius:50% / 58%;cursor:pointer;box-sizing:border-box;background:transparent}
+.acce-eye:after{content:"";position:absolute;width:7px;height:7px;background:#111;border-radius:50%;left:7px;top:3px}
+.acce-captcha{position:relative;display:block;direction:ltr}.acce-captcha .acce-field{display:block;width:100%;padding-right:115px;box-sizing:border-box;direction:rtl;text-align:right}
+.acce-captcha-box{position:absolute;right:16px;top:50%;transform:translateY(-54%);width:92px;height:42px;border:0;background:transparent;color:transparent;font-size:25px;font-weight:900;letter-spacing:1px;cursor:pointer;z-index:2}
+.acce-captcha-box::before{content:attr(data-captcha);font-size:25px;font-weight:900;background:linear-gradient(90deg,#9a9b12 0%,#35d947 50%,#7b18df 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.acce-remember,.acce-terms{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;margin-top:2px}
+.acce-remember input,.acce-terms input{width:25px;height:25px;accent-color:#4d8ee8}
+.acce-link{color:#075dcc;cursor:pointer;text-decoration:none}
+.acce-error{min-height:20px;color:#d52323;text-align:center;font-size:14px;margin:10px 0 0}
+.acce-btn{width:100%;height:61px;margin-top:20px;border:0;border-radius:35px;background:linear-gradient(90deg,#76a7ee,#6d83df);color:#fff;font-size:20px;cursor:pointer}
+.acce-switch{text-align:center;font-size:18px;margin-top:22px;direction:ltr}
+.acce-version{text-align:center;font-size:15px;margin-top:18px;direction:ltr}
+.acce-sheet{display:none;position:fixed;inset:0;z-index:1000000;background:rgba(0,0,0,.35);align-items:flex-end}
+.acce-sheet.open{display:flex}
+.acce-sheet-box{width:100%;max-height:78vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:14px 16px 22px}
+.acce-sheet-top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px;margin-bottom:10px}
+.acce-close{border:0;border-radius:10px;padding:8px 13px;background:#eef4ff;color:#2466b4}
+.acce-search{width:100%;height:48px;border:1px solid #ddd;border-radius:10px;padding:0 13px;font-size:16px;margin-bottom:8px;outline:none}
+.acce-country,.acce-flag-option{width:100%;min-height:49px;border:0;border-bottom:1px solid #eee;background:#fff;display:flex;align-items:center;gap:10px;padding:8px 6px;cursor:pointer;font-size:15px;direction:ltr;text-align:left}
+.acce-country-name,.acce-flag-option b{flex:1;font-weight:500}
+.acce-country b{font-weight:800}.acce-flag{font-size:21px}
+.acce-note{font-size:12px;color:#777;margin:2px 0 10px}
+.acce-ar-field{direction:rtl;text-align:right}
+@media(max-width:600px){
+ .acce-auth-head{height:102px;padding:17px 7vw 8px}.acce-logo{font-size:35px}
+ .acce-flag-head{width:42px;height:42px;font-size:23px}.acce-refresh{font-size:31px}
+ .acce-auth-title{font-size:35px;margin:38px 7.8vw 28px}
+ .acce-card{padding:27px 20px 25px;margin:0 7.8vw}
+ .acce-label{font-size:18px}.acce-field,.acce-phone{height:59px}
+ .acce-group{margin-bottom:25px}.acce-btn{height:59px}
+}
+
+/* Final visual adjustments to match the supplied reference */
+/* Exact eye icon refinement: almond outline + iris ring + pupil */
+.acce-eye{right:20px!important;top:50%!important;width:31px!important;height:20px!important;border:3px solid #111!important;border-radius:50% / 65%!important;background:#fff!important;box-sizing:border-box!important;}
+.acce-eye:before{content:""!important;position:absolute!important;width:10px!important;height:10px!important;left:7px!important;top:2px!important;border:2px solid #111!important;border-radius:50%!important;background:#fff!important;box-sizing:border-box!important;}
+.acce-eye:after{content:""!important;position:absolute!important;width:5px!important;height:5px!important;left:9.5px!important;top:4.5px!important;background:#111!important;border-radius:50%!important;box-shadow:none!important;}
+.acce-pass .acce-field{padding-right:68px!important;}
+
+.acce-auth-page{padding-top:0!important;}
+.acce-auth-head{height:86px!important;padding:10px 7vw 4px!important;align-items:flex-start!important;}
+.acce-logo{font-size:38px!important;line-height:1!important;}
+.acce-auth-title{margin:18px 7.8vw 20px!important;font-size:39px!important;line-height:1.15!important;}
+.acce-auth-title.ar{margin-top:18px!important;margin-bottom:20px!important;}
+.acce-card{margin-top:0!important;}
+/* Reference eye: clean almond outline with centered pupil */
+.acce-eye{right:20px!important;top:50%!important;width:31px!important;height:20px!important;border:3px solid #111!important;border-radius:50% / 62%!important;background:#fff!important;}
+.acce-eye:after{width:8px!important;height:8px!important;left:8px!important;top:3px!important;background:#111!important;border-radius:50%!important;box-shadow:0 0 0 2px #fff!important;}
+.acce-pass .acce-field{padding-right:68px!important;}
+.acce-terms{align-items:flex-start!important;gap:10px!important;line-height:1.2!important;}
+.acce-terms input{margin-top:3px!important;flex:0 0 25px!important;}
+.acce-terms-text{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;}
+.acce-terms-text .enrollment-agreement{font-size:17px!important;color:#075dcc!important;direction:ltr!important;}
+@media(max-width:600px){
+ .acce-auth-head{height:78px!important;padding:9px 7vw 3px!important;}
+ .acce-logo{font-size:35px!important;}
+ .acce-auth-title{font-size:35px!important;margin:13px 7.8vw 18px!important;}
+ .acce-auth-title.ar{margin-top:13px!important;margin-bottom:18px!important;}
+ .acce-card{padding-top:25px!important;}
+ .acce-terms-text .enrollment-agreement{font-size:16px!important;}
+}
+
+/* Eye icon: match the supplied reference — almond outline + iris ring + centered pupil */
+.acce-eye{
+  position:absolute!important; right:20px!important; top:50%!important;
+  transform:translateY(-50%)!important; width:36px!important; height:25px!important;
+  border:0!important; border-radius:0!important; background-color:transparent!important;
+  background-repeat:no-repeat!important; background-position:center!important; background-size:100% 100%!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='25' viewBox='0 0 36 25'%3E%3Cpath d='M2 12.5 C8 4 14 1.5 18 1.5 C22 1.5 28 4 34 12.5 C28 21 22 23.5 18 23.5 C14 23.5 8 21 2 12.5 Z' fill='white' stroke='%23111' stroke-width='2.8' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='12.5' r='6.2' fill='white' stroke='%23111' stroke-width='2.6'/%3E%3Ccircle cx='18' cy='12.5' r='2.5' fill='%23111'/%3E%3C/svg%3E")!important;
+  box-sizing:border-box!important; cursor:pointer;
+}
+.acce-eye:before,.acce-eye:after{content:none!important;}
+.acce-pass .acce-field{padding-right:74px!important;}
+.acce-terms-text{display:flex!important; flex-direction:column!important; align-items:flex-start!important; gap:3px!important;}
+.acce-terms-text .enrollment-agreement{display:block!important; font-size:17px!important; color:#075dcc!important; direction:ltr!important;}
+@media(max-width:600px){
+  .acce-eye{width:36px!important;height:25px!important;right:19px!important;}
+  .acce-pass .acce-field{padding-right:72px!important;}
+  .acce-terms-text .enrollment-agreement{font-size:16px!important;}
+}
+
+/* Registration typography only — matches the supplied Arabic reference without changing the layout */
+#acceRegister, #acceRegister input, #acceRegister button, #acceRegister label, #acceRegister span, #acceRegister a {
+  font-family: "Tajawal", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif !important;
+}
+#acceRegister .acce-auth-title.ar {
+  font-weight: 800 !important;
+}
+#acceRegister .acce-label {
+  font-weight: 700 !important;
+}
+#acceRegister .acce-field, #acceRegister .acce-phone input, #acceRegister .acce-code {
+  font-weight: 400 !important;
+}
+#acceAuth{display:block}
+
+/* Remember-password toggle switch (matches reference) */
+.acce-remember{direction:ltr;gap:14px!important;margin-top:6px!important;font-size:19px!important}
+.acce-remember .acce-switch-input{-webkit-appearance:none;appearance:none;width:58px!important;height:32px!important;border-radius:16px;background:#8f9196;position:relative;cursor:pointer;flex:0 0 58px;transition:background .2s;margin:0;accent-color:auto}
+.acce-remember .acce-switch-input::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.acce-remember .acce-switch-input:checked{background:#4d8ee8}
+.acce-remember .acce-switch-input:checked::after{left:30px}
+
+/* Layout fix: stop fields overflowing the card (padding was added on top of width:100%) */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+#acceAuth{overflow-x:hidden}
+.acce-auth-page{width:100%;overflow-x:hidden}
+.acce-card{width:auto;max-width:100%}
+.acce-field,.acce-phone,.acce-pass,.acce-captcha{width:100%;max-width:100%}
+.acce-phone input{width:100%}
+
+/* ===== Reference look: glossy diagonal background, compact sizes, button outside card ===== */
+#acceAuth,.acce-auth-page{background:#fff!important}
+.acce-auth-page{position:relative!important;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 1100' preserveAspectRatio='none'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='1' stop-color='%23dfe8f4'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23eef3fa'/><stop offset='.5' stop-color='%23ffffff'/><stop offset='1' stop-color='%23dde7f3'/></linearGradient><linearGradient id='c' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%2377bdec'/><stop offset='1' stop-color='%23a8d5f5'/></linearGradient><filter id='f'><feGaussianBlur stdDeviation='6'/></filter></defs><rect width='720' height='1100' fill='%23fff'/><polygon points='500,0 720,0 720,215' fill='url(%23c)'/><g filter='url(%23f)'><polygon points='120,0 300,0 620,330 470,330' fill='url(%23a)' opacity='.95'/><polygon points='300,0 430,0 700,300 640,330' fill='url(%23b)' opacity='.9'/><polygon points='30,640 60,610 230,790 160,830' fill='%23eaf0f8' opacity='.9'/><polygon points='0,780 40,740 200,920 120,980 0,900' fill='%23f1f5fb'/><polygon points='690,820 720,760 720,1100 600,1100' fill='%23e6eef9' opacity='.7'/></g></svg>")!important;background-size:100% 100%!important;background-repeat:no-repeat!important;padding-bottom:30px!important}
+.acce-auth-head{height:auto!important;padding:14px 7.5vw 0!important}
+.acce-logo{font-size:30px!important;letter-spacing:-1px!important;font-weight:900!important;color:#1f63c6!important;transform:scaleX(.85);transform-origin:left;font-family:Impact,"Arial Narrow",Arial,sans-serif!important}
+.acce-flag-head{width:36px!important;height:36px!important;font-size:20px!important;line-height:1!important;padding:0!important}
+.acce-refresh{font-size:26px!important}
+.acce-head-actions{gap:14px!important}
+.acce-auth-title{font-size:27px!important;font-weight:500!important;margin:30px 7.5vw 16px!important}
+.acce-card{margin:0 7.5vw!important;padding:16px 14px 12px!important;border-radius:14px!important;background:rgba(214,230,250,.72)!important}
+.acce-label{font-size:14px!important;font-weight:500!important;margin:0 0 7px!important}
+.acce-group{margin-bottom:14px!important}
+.acce-field,.acce-phone{height:44px!important;border-radius:3px!important;font-size:14px!important;box-shadow:0 1px 3px rgba(120,150,190,.15)}
+.acce-phone{padding:0 6px 0 14px!important}
+.acce-code{height:38px!important;min-width:70px!important;font-size:14px!important}
+.acce-phone input{font-size:14px!important}
+.acce-field::placeholder,.acce-phone input::placeholder{color:#aeb3ba!important;font-family:Georgia,"Times New Roman",serif}
+.acce-eye{width:26px!important;height:18px!important;right:14px!important}
+.acce-pass .acce-field{padding-right:52px!important}
+.acce-remember{font-size:14px!important;margin:0 0 6px!important;gap:10px!important}
+.acce-remember .acce-switch-input{width:42px!important;height:24px!important;flex:0 0 42px!important;border-radius:12px!important}
+.acce-remember .acce-switch-input::after{width:18px!important;height:18px!important;top:3px!important;left:3px!important}
+.acce-remember .acce-switch-input:checked::after{left:21px!important}
+.acce-terms{font-size:13px!important}
+.acce-terms input{width:20px!important;height:20px!important;flex:0 0 20px!important}
+.acce-terms-text .enrollment-agreement{font-size:13px!important}
+.acce-captcha .acce-field{padding-right:100px!important}
+.acce-captcha-box{width:80px!important;height:34px!important;right:10px!important}
+.acce-captcha-box::before{font-size:21px!important}
+.acce-actions{margin:22px 7.5vw 0}
+.acce-actions .acce-error{margin:0 0 6px!important}
+.acce-btn{height:46px!important;margin-top:0!important;border-radius:30px!important;font-size:15px!important;background:linear-gradient(90deg,#9db9f0,#a5b8ee)!important;color:#fff!important}
+.acce-switch{font-size:14px!important;margin-top:16px!important}
+.acce-version{font-size:11px!important;margin-top:10px!important}
+@media(max-width:600px){
+ .acce-auth-head{padding:14px 7.5vw 0!important}
+ .acce-logo{font-size:30px!important}
+ .acce-auth-title{font-size:27px!important;margin:30px 7.5vw 16px!important}
+ .acce-card{padding:16px 14px 12px!important}
+ .acce-label{font-size:14px!important}
+ .acce-field,.acce-phone{height:44px!important}
+ .acce-btn{height:46px!important}
+}
+
+.acce-btn.acce-btn-on{background:linear-gradient(90deg,#1f4fb8,#2a63d6)!important;box-shadow:0 4px 12px rgba(31,79,184,.35)}
+</style></head><body>
+<div id="acceAuth" aria-hidden="false">
+  <div class="acce-auth-page">
+    <div class="acce-auth-head">
+      <div class="acce-logo">ACCE</div>
+      <div class="acce-head-actions">
+        <button id="acceFlagBtn" class="acce-flag-head" type="button">🇬🇧</button>
+        <div class="acce-refresh" onclick="location.reload()">↻</div>
+      </div>
+    </div>
+
+    <section id="acceLogin" class="acce-screen active">
+      <h1 class="acce-auth-title">Log in</h1>
+      <div class="acce-card">
+        <div class="acce-group">
+          <label class="acce-label" for="acceLoginPhone">Phone number</label>
+          <div class="acce-phone">
+            <button id="acceLoginCodeBtn" class="acce-code" type="button">+964⌄</button>
+            <input id="acceLoginPhone" type="tel" inputmode="numeric" placeholder="Phone number" autocomplete="tel">
+          </div>
+        </div>
+        <div class="acce-group">
+          <label class="acce-label" for="acceLoginPassword">Password</label>
+          <div class="acce-pass">
+            <input id="acceLoginPassword" class="acce-field" type="password" placeholder="password">
+            <span class="acce-eye" onclick="acceToggle('acceLoginPassword')"></span>
+          </div>
+        </div>
+        <label class="acce-remember">
+          <span class="acce-link">Remember password</span>
+          <input id="acceRemember" class="acce-switch-input" type="checkbox">
+        </label>
+      </div>
+      <div class="acce-actions">
+        <div id="acceLoginError" class="acce-error"></div>
+        <button class="acce-btn" type="button" onclick="acceDoLogin()">Log in</button>
+      </div>
+      <div class="acce-switch">Not A Member? <span class="acce-link" onclick="acceShow('register')">Register Now</span></div>
+      <div class="acce-version">version number: 1.0.53</div>
+    </section>
+
+    <section id="acceRegister" class="acce-screen">
+      <h1 class="acce-auth-title ar">تسجيل المستخدم</h1>
+      <div class="acce-card">
+        <div class="acce-group">
+          <label class="acce-label acce-ar-field">رقم التلفون</label>
+          <div class="acce-phone">
+            <button id="acceRegCodeBtn" class="acce-code" type="button">+964⌄</button>
+            <input id="acceRegPhone" type="tel" inputmode="numeric" placeholder="رقم الهاتف" autocomplete="tel">
+          </div>
+        </div>
+        <div class="acce-group">
+          <label class="acce-label acce-ar-field">كلمة المرور</label>
+          <div class="acce-pass">
+            <input id="acceRegPassword" class="acce-field" type="password" placeholder="ادخل كلمة المرور">
+            <span class="acce-eye" onclick="acceToggle('acceRegPassword')"></span>
+          </div>
+        </div>
+        <div class="acce-group">
+          <label class="acce-label acce-ar-field">تأكيد كلمة المرور</label>
+          <div class="acce-pass">
+            <input id="acceRegConfirm" class="acce-field" type="password" placeholder="الرجاء تأكيد كلمة المرور">
+            <span class="acce-eye" onclick="acceToggle('acceRegConfirm')"></span>
+          </div>
+        </div>
+        <div class="acce-group">
+          <label class="acce-label acce-ar-field">الكابتشا الرسومية</label>
+          <div class="acce-captcha">
+            <input id="acceCaptchaInput" class="acce-field acce-ar-field" type="text" placeholder="إدخال رمز التحقق من الرسم البياني">
+            <button id="acceCaptchaBox" class="acce-captcha-box" data-captcha="FJ8" type="button" aria-label="تحديث الكابتشا"></button>
+          </div>
+        </div>
+        <div class="acce-group">
+          <label class="acce-label acce-ar-field">رمز الدعوة</label>
+          <input id="acceInvite" class="acce-field acce-ar-field" type="text" placeholder="الرجاء إدخال رمز الدعوة">
+        </div>
+        <label class="acce-terms acce-ar-field">
+          <input id="acceTerms" type="checkbox">
+          <span class="acce-terms-text">
+            <span>لقد أوفيت الشروط والأحكام</span>
+            <a class="acce-link enrollment-agreement" href="#" onclick="event.preventDefault()">Enrollment Agreement</a>
+          </span>
+        </label>
+      </div>
+      <div class="acce-actions">
+        <div id="acceRegError" class="acce-error"></div>
+        <button class="acce-btn" type="button" onclick="acceDoRegister()">تسجيل الآن</button>
+      </div>
+      <div class="acce-switch">Already a member? <span class="acce-link" onclick="acceShow('login')">Log in</span></div>
+      <div class="acce-version">version number: 1.0.53</div>
+    </section>
+  </div>
+
+  <div id="acceCodeSheet" class="acce-sheet">
+    <div class="acce-sheet-box" onclick="event.stopPropagation()">
+      <div class="acce-sheet-top"><span>Country calling codes</span><button class="acce-close" type="button" onclick="acceCloseSheets()">Close</button></div>
+      <input id="acceCodeSearch" class="acce-search" type="search" placeholder="Search country or code" dir="ltr">
+      <div id="acceCodeList"><button type="button" class="acce-country" data-code="+964" data-name="Iraq"><span class="acce-flag">🇮🇶</span><span class="acce-country-name">Iraq</span><b>+964</b></button>
+<button type="button" class="acce-country" data-code="+966" data-name="Saudi Arabia"><span class="acce-flag">🇸🇦</span><span class="acce-country-name">Saudi Arabia</span><b>+966</b></button>
+<button type="button" class="acce-country" data-code="+971" data-name="United Arab Emirates"><span class="acce-flag">🇦🇪</span><span class="acce-country-name">United Arab Emirates</span><b>+971</b></button>
+<button type="button" class="acce-country" data-code="+965" data-name="Kuwait"><span class="acce-flag">🇰🇼</span><span class="acce-country-name">Kuwait</span><b>+965</b></button>
+<button type="button" class="acce-country" data-code="+974" data-name="Qatar"><span class="acce-flag">🇶🇦</span><span class="acce-country-name">Qatar</span><b>+974</b></button>
+<button type="button" class="acce-country" data-code="+973" data-name="Bahrain"><span class="acce-flag">🇧🇭</span><span class="acce-country-name">Bahrain</span><b>+973</b></button>
+<button type="button" class="acce-country" data-code="+968" data-name="Oman"><span class="acce-flag">🇴🇲</span><span class="acce-country-name">Oman</span><b>+968</b></button>
+<button type="button" class="acce-country" data-code="+967" data-name="Yemen"><span class="acce-flag">🇾🇪</span><span class="acce-country-name">Yemen</span><b>+967</b></button>
+<button type="button" class="acce-country" data-code="+962" data-name="Jordan"><span class="acce-flag">🇯🇴</span><span class="acce-country-name">Jordan</span><b>+962</b></button>
+<button type="button" class="acce-country" data-code="+961" data-name="Lebanon"><span class="acce-flag">🇱🇧</span><span class="acce-country-name">Lebanon</span><b>+961</b></button>
+<button type="button" class="acce-country" data-code="+963" data-name="Syria"><span class="acce-flag">🇸🇾</span><span class="acce-country-name">Syria</span><b>+963</b></button>
+<button type="button" class="acce-country" data-code="+970" data-name="Palestine"><span class="acce-flag">🇵🇸</span><span class="acce-country-name">Palestine</span><b>+970</b></button>
+<button type="button" class="acce-country" data-code="+20" data-name="Egypt"><span class="acce-flag">🇪🇬</span><span class="acce-country-name">Egypt</span><b>+20</b></button>
+<button type="button" class="acce-country" data-code="+249" data-name="Sudan"><span class="acce-flag">🇸🇩</span><span class="acce-country-name">Sudan</span><b>+249</b></button>
+<button type="button" class="acce-country" data-code="+218" data-name="Libya"><span class="acce-flag">🇱🇾</span><span class="acce-country-name">Libya</span><b>+218</b></button>
+<button type="button" class="acce-country" data-code="+216" data-name="Tunisia"><span class="acce-flag">🇹🇳</span><span class="acce-country-name">Tunisia</span><b>+216</b></button>
+<button type="button" class="acce-country" data-code="+213" data-name="Algeria"><span class="acce-flag">🇩🇿</span><span class="acce-country-name">Algeria</span><b>+213</b></button>
+<button type="button" class="acce-country" data-code="+212" data-name="Morocco"><span class="acce-flag">🇲🇦</span><span class="acce-country-name">Morocco</span><b>+212</b></button>
+<button type="button" class="acce-country" data-code="+222" data-name="Mauritania"><span class="acce-flag">🇲🇷</span><span class="acce-country-name">Mauritania</span><b>+222</b></button>
+<button type="button" class="acce-country" data-code="+252" data-name="Somalia"><span class="acce-flag">🇸🇴</span><span class="acce-country-name">Somalia</span><b>+252</b></button>
+<button type="button" class="acce-country" data-code="+253" data-name="Djibouti"><span class="acce-flag">🇩🇯</span><span class="acce-country-name">Djibouti</span><b>+253</b></button>
+<button type="button" class="acce-country" data-code="+269" data-name="Comoros"><span class="acce-flag">🇰🇲</span><span class="acce-country-name">Comoros</span><b>+269</b></button>
+<button type="button" class="acce-country" data-code="+1" data-name="United States"><span class="acce-flag">🇺🇸</span><span class="acce-country-name">United States</span><b>+1</b></button>
+<button type="button" class="acce-country" data-code="+1" data-name="Canada"><span class="acce-flag">🇨🇦</span><span class="acce-country-name">Canada</span><b>+1</b></button>
+<button type="button" class="acce-country" data-code="+44" data-name="United Kingdom"><span class="acce-flag">🇬🇧</span><span class="acce-country-name">United Kingdom</span><b>+44</b></button>
+<button type="button" class="acce-country" data-code="+33" data-name="France"><span class="acce-flag">🇫🇷</span><span class="acce-country-name">France</span><b>+33</b></button>
+<button type="button" class="acce-country" data-code="+49" data-name="Germany"><span class="acce-flag">🇩🇪</span><span class="acce-country-name">Germany</span><b>+49</b></button>
+<button type="button" class="acce-country" data-code="+39" data-name="Italy"><span class="acce-flag">🇮🇹</span><span class="acce-country-name">Italy</span><b>+39</b></button>
+<button type="button" class="acce-country" data-code="+34" data-name="Spain"><span class="acce-flag">🇪🇸</span><span class="acce-country-name">Spain</span><b>+34</b></button>
+<button type="button" class="acce-country" data-code="+351" data-name="Portugal"><span class="acce-flag">🇵🇹</span><span class="acce-country-name">Portugal</span><b>+351</b></button>
+<button type="button" class="acce-country" data-code="+31" data-name="Netherlands"><span class="acce-flag">🇳🇱</span><span class="acce-country-name">Netherlands</span><b>+31</b></button>
+<button type="button" class="acce-country" data-code="+32" data-name="Belgium"><span class="acce-flag">🇧🇪</span><span class="acce-country-name">Belgium</span><b>+32</b></button>
+<button type="button" class="acce-country" data-code="+41" data-name="Switzerland"><span class="acce-flag">🇨🇭</span><span class="acce-country-name">Switzerland</span><b>+41</b></button>
+<button type="button" class="acce-country" data-code="+43" data-name="Austria"><span class="acce-flag">🇦🇹</span><span class="acce-country-name">Austria</span><b>+43</b></button>
+<button type="button" class="acce-country" data-code="+46" data-name="Sweden"><span class="acce-flag">🇸🇪</span><span class="acce-country-name">Sweden</span><b>+46</b></button>
+<button type="button" class="acce-country" data-code="+47" data-name="Norway"><span class="acce-flag">🇳🇴</span><span class="acce-country-name">Norway</span><b>+47</b></button>
+<button type="button" class="acce-country" data-code="+45" data-name="Denmark"><span class="acce-flag">🇩🇰</span><span class="acce-country-name">Denmark</span><b>+45</b></button>
+<button type="button" class="acce-country" data-code="+358" data-name="Finland"><span class="acce-flag">🇫🇮</span><span class="acce-country-name">Finland</span><b>+358</b></button>
+<button type="button" class="acce-country" data-code="+353" data-name="Ireland"><span class="acce-flag">🇮🇪</span><span class="acce-country-name">Ireland</span><b>+353</b></button>
+<button type="button" class="acce-country" data-code="+354" data-name="Iceland"><span class="acce-flag">🇮🇸</span><span class="acce-country-name">Iceland</span><b>+354</b></button>
+<button type="button" class="acce-country" data-code="+30" data-name="Greece"><span class="acce-flag">🇬🇷</span><span class="acce-country-name">Greece</span><b>+30</b></button>
+<button type="button" class="acce-country" data-code="+357" data-name="Cyprus"><span class="acce-flag">🇨🇾</span><span class="acce-country-name">Cyprus</span><b>+357</b></button>
+<button type="button" class="acce-country" data-code="+356" data-name="Malta"><span class="acce-flag">🇲🇹</span><span class="acce-country-name">Malta</span><b>+356</b></button>
+<button type="button" class="acce-country" data-code="+48" data-name="Poland"><span class="acce-flag">🇵🇱</span><span class="acce-country-name">Poland</span><b>+48</b></button>
+<button type="button" class="acce-country" data-code="+420" data-name="Czech Republic"><span class="acce-flag">🇨🇿</span><span class="acce-country-name">Czech Republic</span><b>+420</b></button>
+<button type="button" class="acce-country" data-code="+421" data-name="Slovakia"><span class="acce-flag">🇸🇰</span><span class="acce-country-name">Slovakia</span><b>+421</b></button>
+<button type="button" class="acce-country" data-code="+36" data-name="Hungary"><span class="acce-flag">🇭🇺</span><span class="acce-country-name">Hungary</span><b>+36</b></button>
+<button type="button" class="acce-country" data-code="+40" data-name="Romania"><span class="acce-flag">🇷🇴</span><span class="acce-country-name">Romania</span><b>+40</b></button>
+<button type="button" class="acce-country" data-code="+359" data-name="Bulgaria"><span class="acce-flag">🇧🇬</span><span class="acce-country-name">Bulgaria</span><b>+359</b></button>
+<button type="button" class="acce-country" data-code="+385" data-name="Croatia"><span class="acce-flag">🇭🇷</span><span class="acce-country-name">Croatia</span><b>+385</b></button>
+<button type="button" class="acce-country" data-code="+381" data-name="Serbia"><span class="acce-flag">🇷🇸</span><span class="acce-country-name">Serbia</span><b>+381</b></button>
+<button type="button" class="acce-country" data-code="+386" data-name="Slovenia"><span class="acce-flag">🇸🇮</span><span class="acce-country-name">Slovenia</span><b>+386</b></button>
+<button type="button" class="acce-country" data-code="+387" data-name="Bosnia and Herzegovina"><span class="acce-flag">🇧🇦</span><span class="acce-country-name">Bosnia and Herzegovina</span><b>+387</b></button>
+<button type="button" class="acce-country" data-code="+382" data-name="Montenegro"><span class="acce-flag">🇲🇪</span><span class="acce-country-name">Montenegro</span><b>+382</b></button>
+<button type="button" class="acce-country" data-code="+389" data-name="North Macedonia"><span class="acce-flag">🇲🇰</span><span class="acce-country-name">North Macedonia</span><b>+389</b></button>
+<button type="button" class="acce-country" data-code="+355" data-name="Albania"><span class="acce-flag">🇦🇱</span><span class="acce-country-name">Albania</span><b>+355</b></button>
+<button type="button" class="acce-country" data-code="+372" data-name="Estonia"><span class="acce-flag">🇪🇪</span><span class="acce-country-name">Estonia</span><b>+372</b></button>
+<button type="button" class="acce-country" data-code="+371" data-name="Latvia"><span class="acce-flag">🇱🇻</span><span class="acce-country-name">Latvia</span><b>+371</b></button>
+<button type="button" class="acce-country" data-code="+370" data-name="Lithuania"><span class="acce-flag">🇱🇹</span><span class="acce-country-name">Lithuania</span><b>+370</b></button>
+<button type="button" class="acce-country" data-code="+380" data-name="Ukraine"><span class="acce-flag">🇺🇦</span><span class="acce-country-name">Ukraine</span><b>+380</b></button>
+<button type="button" class="acce-country" data-code="+373" data-name="Moldova"><span class="acce-flag">🇲🇩</span><span class="acce-country-name">Moldova</span><b>+373</b></button>
+<button type="button" class="acce-country" data-code="+375" data-name="Belarus"><span class="acce-flag">🇧🇾</span><span class="acce-country-name">Belarus</span><b>+375</b></button>
+<button type="button" class="acce-country" data-code="+7" data-name="Russia"><span class="acce-flag">🇷🇺</span><span class="acce-country-name">Russia</span><b>+7</b></button>
+<button type="button" class="acce-country" data-code="+995" data-name="Georgia"><span class="acce-flag">🇬🇪</span><span class="acce-country-name">Georgia</span><b>+995</b></button>
+<button type="button" class="acce-country" data-code="+374" data-name="Armenia"><span class="acce-flag">🇦🇲</span><span class="acce-country-name">Armenia</span><b>+374</b></button>
+<button type="button" class="acce-country" data-code="+994" data-name="Azerbaijan"><span class="acce-flag">🇦🇿</span><span class="acce-country-name">Azerbaijan</span><b>+994</b></button>
+<button type="button" class="acce-country" data-code="+90" data-name="Turkey"><span class="acce-flag">🇹🇷</span><span class="acce-country-name">Turkey</span><b>+90</b></button>
+<button type="button" class="acce-country" data-code="+7" data-name="Kazakhstan"><span class="acce-flag">🇰🇿</span><span class="acce-country-name">Kazakhstan</span><b>+7</b></button>
+<button type="button" class="acce-country" data-code="+998" data-name="Uzbekistan"><span class="acce-flag">🇺🇿</span><span class="acce-country-name">Uzbekistan</span><b>+998</b></button>
+<button type="button" class="acce-country" data-code="+996" data-name="Kyrgyzstan"><span class="acce-flag">🇰🇬</span><span class="acce-country-name">Kyrgyzstan</span><b>+996</b></button>
+<button type="button" class="acce-country" data-code="+992" data-name="Tajikistan"><span class="acce-flag">🇹🇯</span><span class="acce-country-name">Tajikistan</span><b>+992</b></button>
+<button type="button" class="acce-country" data-code="+993" data-name="Turkmenistan"><span class="acce-flag">🇹🇲</span><span class="acce-country-name">Turkmenistan</span><b>+993</b></button>
+<button type="button" class="acce-country" data-code="+93" data-name="Afghanistan"><span class="acce-flag">🇦🇫</span><span class="acce-country-name">Afghanistan</span><b>+93</b></button>
+<button type="button" class="acce-country" data-code="+92" data-name="Pakistan"><span class="acce-flag">🇵🇰</span><span class="acce-country-name">Pakistan</span><b>+92</b></button>
+<button type="button" class="acce-country" data-code="+91" data-name="India"><span class="acce-flag">🇮🇳</span><span class="acce-country-name">India</span><b>+91</b></button>
+<button type="button" class="acce-country" data-code="+880" data-name="Bangladesh"><span class="acce-flag">🇧🇩</span><span class="acce-country-name">Bangladesh</span><b>+880</b></button>
+<button type="button" class="acce-country" data-code="+977" data-name="Nepal"><span class="acce-flag">🇳🇵</span><span class="acce-country-name">Nepal</span><b>+977</b></button>
+<button type="button" class="acce-country" data-code="+975" data-name="Bhutan"><span class="acce-flag">🇧🇹</span><span class="acce-country-name">Bhutan</span><b>+975</b></button>
+<button type="button" class="acce-country" data-code="+94" data-name="Sri Lanka"><span class="acce-flag">🇱🇰</span><span class="acce-country-name">Sri Lanka</span><b>+94</b></button>
+<button type="button" class="acce-country" data-code="+960" data-name="Maldives"><span class="acce-flag">🇲🇻</span><span class="acce-country-name">Maldives</span><b>+960</b></button>
+<button type="button" class="acce-country" data-code="+86" data-name="China"><span class="acce-flag">🇨🇳</span><span class="acce-country-name">China</span><b>+86</b></button>
+<button type="button" class="acce-country" data-code="+81" data-name="Japan"><span class="acce-flag">🇯🇵</span><span class="acce-country-name">Japan</span><b>+81</b></button>
+<button type="button" class="acce-country" data-code="+82" data-name="South Korea"><span class="acce-flag">🇰🇷</span><span class="acce-country-name">South Korea</span><b>+82</b></button>
+<button type="button" class="acce-country" data-code="+976" data-name="Mongolia"><span class="acce-flag">🇲🇳</span><span class="acce-country-name">Mongolia</span><b>+976</b></button>
+<button type="button" class="acce-country" data-code="+886" data-name="Taiwan"><span class="acce-flag">🇹🇼</span><span class="acce-country-name">Taiwan</span><b>+886</b></button>
+<button type="button" class="acce-country" data-code="+852" data-name="Hong Kong"><span class="acce-flag">🇭🇰</span><span class="acce-country-name">Hong Kong</span><b>+852</b></button>
+<button type="button" class="acce-country" data-code="+853" data-name="Macau"><span class="acce-flag">🇲🇴</span><span class="acce-country-name">Macau</span><b>+853</b></button>
+<button type="button" class="acce-country" data-code="+84" data-name="Vietnam"><span class="acce-flag">🇻🇳</span><span class="acce-country-name">Vietnam</span><b>+84</b></button>
+<button type="button" class="acce-country" data-code="+66" data-name="Thailand"><span class="acce-flag">🇹🇭</span><span class="acce-country-name">Thailand</span><b>+66</b></button>
+<button type="button" class="acce-country" data-code="+60" data-name="Malaysia"><span class="acce-flag">🇲🇾</span><span class="acce-country-name">Malaysia</span><b>+60</b></button>
+<button type="button" class="acce-country" data-code="+65" data-name="Singapore"><span class="acce-flag">🇸🇬</span><span class="acce-country-name">Singapore</span><b>+65</b></button>
+<button type="button" class="acce-country" data-code="+62" data-name="Indonesia"><span class="acce-flag">🇮🇩</span><span class="acce-country-name">Indonesia</span><b>+62</b></button>
+<button type="button" class="acce-country" data-code="+63" data-name="Philippines"><span class="acce-flag">🇵🇭</span><span class="acce-country-name">Philippines</span><b>+63</b></button>
+<button type="button" class="acce-country" data-code="+855" data-name="Cambodia"><span class="acce-flag">🇰🇭</span><span class="acce-country-name">Cambodia</span><b>+855</b></button>
+<button type="button" class="acce-country" data-code="+856" data-name="Laos"><span class="acce-flag">🇱🇦</span><span class="acce-country-name">Laos</span><b>+856</b></button>
+<button type="button" class="acce-country" data-code="+95" data-name="Myanmar"><span class="acce-flag">🇲🇲</span><span class="acce-country-name">Myanmar</span><b>+95</b></button>
+<button type="button" class="acce-country" data-code="+673" data-name="Brunei"><span class="acce-flag">🇧🇳</span><span class="acce-country-name">Brunei</span><b>+673</b></button>
+<button type="button" class="acce-country" data-code="+670" data-name="Timor-Leste"><span class="acce-flag">🇹🇱</span><span class="acce-country-name">Timor-Leste</span><b>+670</b></button>
+<button type="button" class="acce-country" data-code="+61" data-name="Australia"><span class="acce-flag">🇦🇺</span><span class="acce-country-name">Australia</span><b>+61</b></button>
+<button type="button" class="acce-country" data-code="+64" data-name="New Zealand"><span class="acce-flag">🇳🇿</span><span class="acce-country-name">New Zealand</span><b>+64</b></button>
+<button type="button" class="acce-country" data-code="+679" data-name="Fiji"><span class="acce-flag">🇫🇯</span><span class="acce-country-name">Fiji</span><b>+679</b></button>
+<button type="button" class="acce-country" data-code="+675" data-name="Papua New Guinea"><span class="acce-flag">🇵🇬</span><span class="acce-country-name">Papua New Guinea</span><b>+675</b></button>
+<button type="button" class="acce-country" data-code="+27" data-name="South Africa"><span class="acce-flag">🇿🇦</span><span class="acce-country-name">South Africa</span><b>+27</b></button>
+<button type="button" class="acce-country" data-code="+234" data-name="Nigeria"><span class="acce-flag">🇳🇬</span><span class="acce-country-name">Nigeria</span><b>+234</b></button>
+<button type="button" class="acce-country" data-code="+254" data-name="Kenya"><span class="acce-flag">🇰🇪</span><span class="acce-country-name">Kenya</span><b>+254</b></button>
+<button type="button" class="acce-country" data-code="+233" data-name="Ghana"><span class="acce-flag">🇬🇭</span><span class="acce-country-name">Ghana</span><b>+233</b></button>
+<button type="button" class="acce-country" data-code="+251" data-name="Ethiopia"><span class="acce-flag">🇪🇹</span><span class="acce-country-name">Ethiopia</span><b>+251</b></button>
+<button type="button" class="acce-country" data-code="+255" data-name="Tanzania"><span class="acce-flag">🇹🇿</span><span class="acce-country-name">Tanzania</span><b>+255</b></button>
+<button type="button" class="acce-country" data-code="+256" data-name="Uganda"><span class="acce-flag">🇺🇬</span><span class="acce-country-name">Uganda</span><b>+256</b></button>
+<button type="button" class="acce-country" data-code="+250" data-name="Rwanda"><span class="acce-flag">🇷🇼</span><span class="acce-country-name">Rwanda</span><b>+250</b></button>
+<button type="button" class="acce-country" data-code="+257" data-name="Burundi"><span class="acce-flag">🇧🇮</span><span class="acce-country-name">Burundi</span><b>+257</b></button>
+<button type="button" class="acce-country" data-code="+237" data-name="Cameroon"><span class="acce-flag">🇨🇲</span><span class="acce-country-name">Cameroon</span><b>+237</b></button>
+<button type="button" class="acce-country" data-code="+221" data-name="Senegal"><span class="acce-flag">🇸🇳</span><span class="acce-country-name">Senegal</span><b>+221</b></button>
+<button type="button" class="acce-country" data-code="+220" data-name="Gambia"><span class="acce-flag">🇬🇲</span><span class="acce-country-name">Gambia</span><b>+220</b></button>
+<button type="button" class="acce-country" data-code="+224" data-name="Guinea"><span class="acce-flag">🇬🇳</span><span class="acce-country-name">Guinea</span><b>+224</b></button>
+<button type="button" class="acce-country" data-code="+232" data-name="Sierra Leone"><span class="acce-flag">🇸🇱</span><span class="acce-country-name">Sierra Leone</span><b>+232</b></button>
+<button type="button" class="acce-country" data-code="+231" data-name="Liberia"><span class="acce-flag">🇱🇷</span><span class="acce-country-name">Liberia</span><b>+231</b></button>
+<button type="button" class="acce-country" data-code="+225" data-name="Côte d'Ivoire"><span class="acce-flag">🇨🇮</span><span class="acce-country-name">Côte d'Ivoire</span><b>+225</b></button>
+<button type="button" class="acce-country" data-code="+228" data-name="Togo"><span class="acce-flag">🇹🇬</span><span class="acce-country-name">Togo</span><b>+228</b></button>
+<button type="button" class="acce-country" data-code="+229" data-name="Benin"><span class="acce-flag">🇧🇯</span><span class="acce-country-name">Benin</span><b>+229</b></button>
+<button type="button" class="acce-country" data-code="+227" data-name="Niger"><span class="acce-flag">🇳🇪</span><span class="acce-country-name">Niger</span><b>+227</b></button>
+<button type="button" class="acce-country" data-code="+235" data-name="Chad"><span class="acce-flag">🇹🇩</span><span class="acce-country-name">Chad</span><b>+235</b></button>
+<button type="button" class="acce-country" data-code="+236" data-name="Central African Republic"><span class="acce-flag">🇨🇫</span><span class="acce-country-name">Central African Republic</span><b>+236</b></button>
+<button type="button" class="acce-country" data-code="+243" data-name="Democratic Republic of the Congo"><span class="acce-flag">🇨🇩</span><span class="acce-country-name">Democratic Republic of the Congo</span><b>+243</b></button>
+<button type="button" class="acce-country" data-code="+242" data-name="Republic of the Congo"><span class="acce-flag">🇨🇬</span><span class="acce-country-name">Republic of the Congo</span><b>+242</b></button>
+<button type="button" class="acce-country" data-code="+241" data-name="Gabon"><span class="acce-flag">🇬🇦</span><span class="acce-country-name">Gabon</span><b>+241</b></button>
+<button type="button" class="acce-country" data-code="+240" data-name="Equatorial Guinea"><span class="acce-flag">🇬🇶</span><span class="acce-country-name">Equatorial Guinea</span><b>+240</b></button>
+<button type="button" class="acce-country" data-code="+244" data-name="Angola"><span class="acce-flag">🇦🇴</span><span class="acce-country-name">Angola</span><b>+244</b></button>
+<button type="button" class="acce-country" data-code="+264" data-name="Namibia"><span class="acce-flag">🇳🇦</span><span class="acce-country-name">Namibia</span><b>+264</b></button>
+<button type="button" class="acce-country" data-code="+267" data-name="Botswana"><span class="acce-flag">🇧🇼</span><span class="acce-country-name">Botswana</span><b>+267</b></button>
+<button type="button" class="acce-country" data-code="+263" data-name="Zimbabwe"><span class="acce-flag">🇿🇼</span><span class="acce-country-name">Zimbabwe</span><b>+263</b></button>
+<button type="button" class="acce-country" data-code="+260" data-name="Zambia"><span class="acce-flag">🇿🇲</span><span class="acce-country-name">Zambia</span><b>+260</b></button>
+<button type="button" class="acce-country" data-code="+258" data-name="Mozambique"><span class="acce-flag">🇲🇿</span><span class="acce-country-name">Mozambique</span><b>+258</b></button>
+<button type="button" class="acce-country" data-code="+261" data-name="Madagascar"><span class="acce-flag">🇲🇬</span><span class="acce-country-name">Madagascar</span><b>+261</b></button>
+<button type="button" class="acce-country" data-code="+230" data-name="Mauritius"><span class="acce-flag">🇲🇺</span><span class="acce-country-name">Mauritius</span><b>+230</b></button>
+<button type="button" class="acce-country" data-code="+248" data-name="Seychelles"><span class="acce-flag">🇸🇨</span><span class="acce-country-name">Seychelles</span><b>+248</b></button>
+<button type="button" class="acce-country" data-code="+55" data-name="Brazil"><span class="acce-flag">🇧🇷</span><span class="acce-country-name">Brazil</span><b>+55</b></button>
+<button type="button" class="acce-country" data-code="+52" data-name="Mexico"><span class="acce-flag">🇲🇽</span><span class="acce-country-name">Mexico</span><b>+52</b></button>
+<button type="button" class="acce-country" data-code="+54" data-name="Argentina"><span class="acce-flag">🇦🇷</span><span class="acce-country-name">Argentina</span><b>+54</b></button>
+<button type="button" class="acce-country" data-code="+56" data-name="Chile"><span class="acce-flag">🇨🇱</span><span class="acce-country-name">Chile</span><b>+56</b></button>
+<button type="button" class="acce-country" data-code="+57" data-name="Colombia"><span class="acce-flag">🇨🇴</span><span class="acce-country-name">Colombia</span><b>+57</b></button>
+<button type="button" class="acce-country" data-code="+51" data-name="Peru"><span class="acce-flag">🇵🇪</span><span class="acce-country-name">Peru</span><b>+51</b></button>
+<button type="button" class="acce-country" data-code="+58" data-name="Venezuela"><span class="acce-flag">🇻🇪</span><span class="acce-country-name">Venezuela</span><b>+58</b></button>
+<button type="button" class="acce-country" data-code="+593" data-name="Ecuador"><span class="acce-flag">🇪🇨</span><span class="acce-country-name">Ecuador</span><b>+593</b></button>
+<button type="button" class="acce-country" data-code="+591" data-name="Bolivia"><span class="acce-flag">🇧🇴</span><span class="acce-country-name">Bolivia</span><b>+591</b></button>
+<button type="button" class="acce-country" data-code="+595" data-name="Paraguay"><span class="acce-flag">🇵🇾</span><span class="acce-country-name">Paraguay</span><b>+595</b></button>
+<button type="button" class="acce-country" data-code="+598" data-name="Uruguay"><span class="acce-flag">🇺🇾</span><span class="acce-country-name">Uruguay</span><b>+598</b></button>
+<button type="button" class="acce-country" data-code="+592" data-name="Guyana"><span class="acce-flag">🇬🇾</span><span class="acce-country-name">Guyana</span><b>+592</b></button>
+<button type="button" class="acce-country" data-code="+597" data-name="Suriname"><span class="acce-flag">🇸🇷</span><span class="acce-country-name">Suriname</span><b>+597</b></button>
+<button type="button" class="acce-country" data-code="+506" data-name="Costa Rica"><span class="acce-flag">🇨🇷</span><span class="acce-country-name">Costa Rica</span><b>+506</b></button>
+<button type="button" class="acce-country" data-code="+507" data-name="Panama"><span class="acce-flag">🇵🇦</span><span class="acce-country-name">Panama</span><b>+507</b></button>
+<button type="button" class="acce-country" data-code="+502" data-name="Guatemala"><span class="acce-flag">🇬🇹</span><span class="acce-country-name">Guatemala</span><b>+502</b></button>
+<button type="button" class="acce-country" data-code="+504" data-name="Honduras"><span class="acce-flag">🇭🇳</span><span class="acce-country-name">Honduras</span><b>+504</b></button>
+<button type="button" class="acce-country" data-code="+503" data-name="El Salvador"><span class="acce-flag">🇸🇻</span><span class="acce-country-name">El Salvador</span><b>+503</b></button>
+<button type="button" class="acce-country" data-code="+505" data-name="Nicaragua"><span class="acce-flag">🇳🇮</span><span class="acce-country-name">Nicaragua</span><b>+505</b></button>
+<button type="button" class="acce-country" data-code="+1" data-name="Dominican Republic"><span class="acce-flag">🇩🇴</span><span class="acce-country-name">Dominican Republic</span><b>+1</b></button>
+<button type="button" class="acce-country" data-code="+1" data-name="Jamaica"><span class="acce-flag">🇯🇲</span><span class="acce-country-name">Jamaica</span><b>+1</b></button>
+<button type="button" class="acce-country" data-code="+1" data-name="Trinidad and Tobago"><span class="acce-flag">🇹🇹</span><span class="acce-country-name">Trinidad and Tobago</span><b>+1</b></button></div>
+    </div>
+  </div>
+
+  <div id="acceFlagSheet" class="acce-sheet">
+    <div class="acce-sheet-box" onclick="event.stopPropagation()">
+      <div class="acce-sheet-top"><span>Foreign countries</span><button class="acce-close" type="button" onclick="acceCloseSheets()">Close</button></div>
+      <div class="acce-note">هذه القائمة تعرض الدول الأجنبية فقط.</div>
+      <input id="acceFlagSearch" class="acce-search" type="search" placeholder="Search country" dir="ltr">
+      <div id="acceFlagList"><button type="button" class="acce-flag-option" data-flag="🇨🇦" data-name="Canada"><span>🇨🇦</span><b>Canada</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇬🇧" data-name="United Kingdom"><span>🇬🇧</span><b>United Kingdom</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇫🇷" data-name="France"><span>🇫🇷</span><b>France</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇩🇪" data-name="Germany"><span>🇩🇪</span><b>Germany</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇮🇹" data-name="Italy"><span>🇮🇹</span><b>Italy</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇪🇸" data-name="Spain"><span>🇪🇸</span><b>Spain</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇵🇹" data-name="Portugal"><span>🇵🇹</span><b>Portugal</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇳🇱" data-name="Netherlands"><span>🇳🇱</span><b>Netherlands</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇧🇪" data-name="Belgium"><span>🇧🇪</span><b>Belgium</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇨🇭" data-name="Switzerland"><span>🇨🇭</span><b>Switzerland</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇦🇹" data-name="Austria"><span>🇦🇹</span><b>Austria</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇸🇪" data-name="Sweden"><span>🇸🇪</span><b>Sweden</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇳🇴" data-name="Norway"><span>🇳🇴</span><b>Norway</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇩🇰" data-name="Denmark"><span>🇩🇰</span><b>Denmark</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇫🇮" data-name="Finland"><span>🇫🇮</span><b>Finland</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇮🇪" data-name="Ireland"><span>🇮🇪</span><b>Ireland</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇮🇸" data-name="Iceland"><span>🇮🇸</span><b>Iceland</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇬🇷" data-name="Greece"><span>🇬🇷</span><b>Greece</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇨🇾" data-name="Cyprus"><span>🇨🇾</span><b>Cyprus</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇲🇹" data-name="Malta"><span>🇲🇹</span><b>Malta</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇵🇱" data-name="Poland"><span>🇵🇱</span><b>Poland</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇨🇿" data-name="Czech Republic"><span>🇨🇿</span><b>Czech Republic</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇸🇰" data-name="Slovakia"><span>🇸🇰</span><b>Slovakia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇭🇺" data-name="Hungary"><span>🇭🇺</span><b>Hungary</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇷🇴" data-name="Romania"><span>🇷🇴</span><b>Romania</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇧🇬" data-name="Bulgaria"><span>🇧🇬</span><b>Bulgaria</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇭🇷" data-name="Croatia"><span>🇭🇷</span><b>Croatia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇷🇸" data-name="Serbia"><span>🇷🇸</span><b>Serbia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇸🇮" data-name="Slovenia"><span>🇸🇮</span><b>Slovenia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇧🇦" data-name="Bosnia and Herzegovina"><span>🇧🇦</span><b>Bosnia and Herzegovina</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇲🇪" data-name="Montenegro"><span>🇲🇪</span><b>Montenegro</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇲🇰" data-name="North Macedonia"><span>🇲🇰</span><b>North Macedonia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇦🇱" data-name="Albania"><span>🇦🇱</span><b>Albania</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇪🇪" data-name="Estonia"><span>🇪🇪</span><b>Estonia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇱🇻" data-name="Latvia"><span>🇱🇻</span><b>Latvia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇱🇹" data-name="Lithuania"><span>🇱🇹</span><b>Lithuania</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇺🇦" data-name="Ukraine"><span>🇺🇦</span><b>Ukraine</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇲🇩" data-name="Moldova"><span>🇲🇩</span><b>Moldova</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇧🇾" data-name="Belarus"><span>🇧🇾</span><b>Belarus</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇷🇺" data-name="Russia"><span>🇷🇺</span><b>Russia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇬🇪" data-name="Georgia"><span>🇬🇪</span><b>Georgia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇦🇲" data-name="Armenia"><span>🇦🇲</span><b>Armenia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇦🇿" data-name="Azerbaijan"><span>🇦🇿</span><b>Azerbaijan</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇹🇷" data-name="Turkey"><span>🇹🇷</span><b>Turkey</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇰🇿" data-name="Kazakhstan"><span>🇰🇿</span><b>Kazakhstan</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇺🇿" data-name="Uzbekistan"><span>🇺🇿</span><b>Uzbekistan</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇰🇬" data-name="Kyrgyzstan"><span>🇰🇬</span><b>Kyrgyzstan</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇹🇯" data-name="Tajikistan"><span>🇹🇯</span><b>Tajikistan</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇹🇲" data-name="Turkmenistan"><span>🇹🇲</span><b>Turkmenistan</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇦🇫" data-name="Afghanistan"><span>🇦🇫</span><b>Afghanistan</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇵🇰" data-name="Pakistan"><span>🇵🇰</span><b>Pakistan</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇮🇳" data-name="India"><span>🇮🇳</span><b>India</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇧🇩" data-name="Bangladesh"><span>🇧🇩</span><b>Bangladesh</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇳🇵" data-name="Nepal"><span>🇳🇵</span><b>Nepal</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇧🇹" data-name="Bhutan"><span>🇧🇹</span><b>Bhutan</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇱🇰" data-name="Sri Lanka"><span>🇱🇰</span><b>Sri Lanka</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇲🇻" data-name="Maldives"><span>🇲🇻</span><b>Maldives</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇨🇳" data-name="China"><span>🇨🇳</span><b>China</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇯🇵" data-name="Japan"><span>🇯🇵</span><b>Japan</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇰🇷" data-name="South Korea"><span>🇰🇷</span><b>South Korea</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇲🇳" data-name="Mongolia"><span>🇲🇳</span><b>Mongolia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇹🇼" data-name="Taiwan"><span>🇹🇼</span><b>Taiwan</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇭🇰" data-name="Hong Kong"><span>🇭🇰</span><b>Hong Kong</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇲🇴" data-name="Macau"><span>🇲🇴</span><b>Macau</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇻🇳" data-name="Vietnam"><span>🇻🇳</span><b>Vietnam</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇹🇭" data-name="Thailand"><span>🇹🇭</span><b>Thailand</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇲🇾" data-name="Malaysia"><span>🇲🇾</span><b>Malaysia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇸🇬" data-name="Singapore"><span>🇸🇬</span><b>Singapore</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇮🇩" data-name="Indonesia"><span>🇮🇩</span><b>Indonesia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇵🇭" data-name="Philippines"><span>🇵🇭</span><b>Philippines</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇰🇭" data-name="Cambodia"><span>🇰🇭</span><b>Cambodia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇱🇦" data-name="Laos"><span>🇱🇦</span><b>Laos</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇲🇲" data-name="Myanmar"><span>🇲🇲</span><b>Myanmar</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇧🇳" data-name="Brunei"><span>🇧🇳</span><b>Brunei</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇹🇱" data-name="Timor-Leste"><span>🇹🇱</span><b>Timor-Leste</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇦🇺" data-name="Australia"><span>🇦🇺</span><b>Australia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇳🇿" data-name="New Zealand"><span>🇳🇿</span><b>New Zealand</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇫🇯" data-name="Fiji"><span>🇫🇯</span><b>Fiji</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇵🇬" data-name="Papua New Guinea"><span>🇵🇬</span><b>Papua New Guinea</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇿🇦" data-name="South Africa"><span>🇿🇦</span><b>South Africa</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇳🇬" data-name="Nigeria"><span>🇳🇬</span><b>Nigeria</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇰🇪" data-name="Kenya"><span>🇰🇪</span><b>Kenya</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇬🇭" data-name="Ghana"><span>🇬🇭</span><b>Ghana</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇪🇹" data-name="Ethiopia"><span>🇪🇹</span><b>Ethiopia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇹🇿" data-name="Tanzania"><span>🇹🇿</span><b>Tanzania</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇺🇬" data-name="Uganda"><span>🇺🇬</span><b>Uganda</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇷🇼" data-name="Rwanda"><span>🇷🇼</span><b>Rwanda</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇧🇮" data-name="Burundi"><span>🇧🇮</span><b>Burundi</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇨🇲" data-name="Cameroon"><span>🇨🇲</span><b>Cameroon</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇸🇳" data-name="Senegal"><span>🇸🇳</span><b>Senegal</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇬🇲" data-name="Gambia"><span>🇬🇲</span><b>Gambia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇬🇳" data-name="Guinea"><span>🇬🇳</span><b>Guinea</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇸🇱" data-name="Sierra Leone"><span>🇸🇱</span><b>Sierra Leone</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇱🇷" data-name="Liberia"><span>🇱🇷</span><b>Liberia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇨🇮" data-name="Côte d'Ivoire"><span>🇨🇮</span><b>Côte d'Ivoire</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇹🇬" data-name="Togo"><span>🇹🇬</span><b>Togo</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇧🇯" data-name="Benin"><span>🇧🇯</span><b>Benin</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇳🇪" data-name="Niger"><span>🇳🇪</span><b>Niger</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇹🇩" data-name="Chad"><span>🇹🇩</span><b>Chad</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇨🇫" data-name="Central African Republic"><span>🇨🇫</span><b>Central African Republic</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇨🇩" data-name="Democratic Republic of the Congo"><span>🇨🇩</span><b>Democratic Republic of the Congo</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇨🇬" data-name="Republic of the Congo"><span>🇨🇬</span><b>Republic of the Congo</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇬🇦" data-name="Gabon"><span>🇬🇦</span><b>Gabon</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇬🇶" data-name="Equatorial Guinea"><span>🇬🇶</span><b>Equatorial Guinea</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇦🇴" data-name="Angola"><span>🇦🇴</span><b>Angola</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇳🇦" data-name="Namibia"><span>🇳🇦</span><b>Namibia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇧🇼" data-name="Botswana"><span>🇧🇼</span><b>Botswana</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇿🇼" data-name="Zimbabwe"><span>🇿🇼</span><b>Zimbabwe</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇿🇲" data-name="Zambia"><span>🇿🇲</span><b>Zambia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇲🇿" data-name="Mozambique"><span>🇲🇿</span><b>Mozambique</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇲🇬" data-name="Madagascar"><span>🇲🇬</span><b>Madagascar</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇲🇺" data-name="Mauritius"><span>🇲🇺</span><b>Mauritius</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇸🇨" data-name="Seychelles"><span>🇸🇨</span><b>Seychelles</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇧🇷" data-name="Brazil"><span>🇧🇷</span><b>Brazil</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇲🇽" data-name="Mexico"><span>🇲🇽</span><b>Mexico</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇦🇷" data-name="Argentina"><span>🇦🇷</span><b>Argentina</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇨🇱" data-name="Chile"><span>🇨🇱</span><b>Chile</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇨🇴" data-name="Colombia"><span>🇨🇴</span><b>Colombia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇵🇪" data-name="Peru"><span>🇵🇪</span><b>Peru</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇻🇪" data-name="Venezuela"><span>🇻🇪</span><b>Venezuela</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇪🇨" data-name="Ecuador"><span>🇪🇨</span><b>Ecuador</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇧🇴" data-name="Bolivia"><span>🇧🇴</span><b>Bolivia</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇵🇾" data-name="Paraguay"><span>🇵🇾</span><b>Paraguay</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇺🇾" data-name="Uruguay"><span>🇺🇾</span><b>Uruguay</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇬🇾" data-name="Guyana"><span>🇬🇾</span><b>Guyana</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇸🇷" data-name="Suriname"><span>🇸🇷</span><b>Suriname</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇨🇷" data-name="Costa Rica"><span>🇨🇷</span><b>Costa Rica</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇵🇦" data-name="Panama"><span>🇵🇦</span><b>Panama</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇬🇹" data-name="Guatemala"><span>🇬🇹</span><b>Guatemala</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇭🇳" data-name="Honduras"><span>🇭🇳</span><b>Honduras</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇸🇻" data-name="El Salvador"><span>🇸🇻</span><b>El Salvador</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇳🇮" data-name="Nicaragua"><span>🇳🇮</span><b>Nicaragua</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇩🇴" data-name="Dominican Republic"><span>🇩🇴</span><b>Dominican Republic</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇯🇲" data-name="Jamaica"><span>🇯🇲</span><b>Jamaica</b></button>
+<button type="button" class="acce-flag-option" data-flag="🇹🇹" data-name="Trinidad and Tobago"><span>🇹🇹</span><b>Trinidad and Tobago</b></button></div>
+    </div>
+  </div>
+</div>
+<script>(function(){
+  const INVITES = new Set(["274G72","JFS273","3737H8","Erieie7"]);
+  let captcha = "FJ8";
+  let selectedCode = "+964";
+  const arabicCountries = new Set(["Iraq","Saudi Arabia","United Arab Emirates","Kuwait","Qatar","Bahrain","Oman","Yemen","Jordan","Lebanon","Syria","Palestine","Egypt","Sudan","Libya","Tunisia","Algeria","Morocco","Mauritania","Somalia","Djibouti","Comoros"]);
+
+  function el(id){return document.getElementById(id)}
+  el("acceCaptchaBox").setAttribute("data-captcha",captcha);
+  window.acceShow = function(screen){
+    el("acceLogin").classList.toggle("active",screen==="login");
+    el("acceRegister").classList.toggle("active",screen==="register");
+    el("acceLoginError").textContent="";
+    el("acceRegError").textContent="";
+    el("acceFlagBtn").textContent = screen==="register" ? "🇦🇪" : "🇬🇧";
+    window.scrollTo(0,0);
+  };
+  window.acceToggle = function(id){const x=el(id);x.type=x.type==="password"?"text":"password"};
+  window.acceCloseSheets = function(){
+    el("acceCodeSheet").classList.remove("open");
+    el("acceFlagSheet").classList.remove("open");
+  };
+
+  function validPhone(code, raw){
+    const digits=raw.replace(/\D/g,"");
+    if(code==="+964") return /^07\d{9}$/.test(digits); // Iraq: exactly 11 digits, starts with 07
+    return digits.length>=7 && digits.length<=15;
+  }
+
+  function normalizedPhone(code, raw){
+    return code + raw.replace(/\D/g,"");
+  }
+
+
+  function openCodeSheet(){
+    acceCloseSheets();
+    el("acceCodeSheet").classList.add("open");
+    el("acceCodeSearch").value="";
+    filter("acceCodeList","");
+  }
+  function openFlagSheet(){
+    acceCloseSheets();
+    el("acceFlagSheet").classList.add("open");
+    el("acceFlagSearch").value="";
+    filter("acceFlagList","");
+  }
+  function filter(id,q){
+    q=q.trim().toLowerCase();
+    el(id).querySelectorAll("button").forEach(b=>{
+      b.style.display=b.textContent.toLowerCase().includes(q)?"flex":"none";
+    });
+  }
+
+  el("acceLoginCodeBtn").onclick=openCodeSheet;
+  el("acceRegCodeBtn").onclick=openCodeSheet;
+  el("acceFlagBtn").onclick=openFlagSheet;
+  el("acceCodeSearch").oninput=e=>filter("acceCodeList",e.target.value);
+  el("acceFlagSearch").oninput=e=>filter("acceFlagList",e.target.value);
+  el("acceCodeSheet").onclick=e=>{if(e.target===e.currentTarget)acceCloseSheets()};
+  el("acceFlagSheet").onclick=e=>{if(e.target===e.currentTarget)acceCloseSheets()};
+
+  document.querySelectorAll(".acce-country").forEach(btn=>{
+    btn.onclick=()=>{
+      selectedCode=btn.dataset.code;
+      el("acceLoginCodeBtn").textContent=selectedCode+"⌄";
+      el("acceRegCodeBtn").textContent=selectedCode+"⌄";
+      acceCloseSheets();
+    };
+  });
+
+  document.querySelectorAll(".acce-flag-option").forEach(btn=>{
+    btn.onclick=()=>{el("acceFlagBtn").textContent=btn.dataset.flag;acceCloseSheets()};
+  });
+
+  function makeCaptcha(){
+    const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let x="";
+    for(let i=0;i<3;i++)x+=chars[Math.floor(Math.random()*chars.length)];
+    return x;
+  }
+  el("acceCaptchaBox").onclick=()=>{
+    captcha=makeCaptcha();
+    el("acceCaptchaBox").setAttribute("data-captcha",captcha);
+    el("acceCaptchaInput").value="";
+  };
+
+  window.acceDoRegister=function(){
+    const phone=el("acceRegPhone").value.trim();
+    const pass=el("acceRegPassword").value;
+    const confirm=el("acceRegConfirm").value;
+    const cap=el("acceCaptchaInput").value.trim().toUpperCase();
+    const invite=el("acceInvite").value.trim();
+    const err=el("acceRegError");
+    err.textContent="";
+
+    if(!phone||!pass||!confirm||!cap||!invite){err.textContent="يرجى إكمال جميع الحقول.";return}
+    if(!validPhone(selectedCode,phone)){
+      err.textContent=selectedCode==="+964"?"رقم العراق يجب أن يكون 11 رقماً ويبدأ بـ 07.":"رقم الهاتف غير صحيح.";
+      return;
+    }
+    if(pass!==confirm){err.textContent="كلمتا المرور غير متطابقتين.";return}
+    if(cap!==captcha.toUpperCase()){err.textContent="رمز الكابتشا غير صحيح.";return}
+    if(!INVITES.has(invite)){err.textContent="رمز الدعوة غير صالح.";return}
+    if(!el("acceTerms").checked){err.textContent="يجب الموافقة على الشروط والأحكام.";return}
+
+    const account={phone:normalizedPhone(selectedCode,phone),password:pass,inviteCode:invite};
+    localStorage.setItem("acce_account",JSON.stringify(account));
+    localStorage.setItem("acce_auth_ok","1");
+    location.href="index.html";
+  };
+
+  window.acceDoLogin=function(){
+    const phone=el("acceLoginPhone").value.trim();
+    const pass=el("acceLoginPassword").value;
+    const err=el("acceLoginError");
+    err.textContent="";
+    if(!validPhone(selectedCode,phone)){
+      err.textContent=selectedCode==="+964"?"رقم العراق يجب أن يكون 11 رقماً ويبدأ بـ 07.":"رقم الهاتف غير صحيح.";
+      return;
+    }
+    const saved=localStorage.getItem("acce_account");
+    if(!saved){err.textContent="لا يوجد حساب. اختر Register Now أولاً.";return}
+    try{
+      const account=JSON.parse(saved);
+      if(account.phone!==normalizedPhone(selectedCode,phone)||account.password!==pass){
+        err.textContent="رقم الهاتف أو كلمة المرور غير صحيحة.";
+        return;
+      }
+      localStorage.setItem("acce_auth_ok","1");
+      if(el("acceRemember").checked)localStorage.setItem("acce_saved_phone",phone);
+      location.href="index.html";
+    }catch(e){err.textContent="تعذر قراءة بيانات الحساب."}
+  };
+
+  const savedPhone=localStorage.getItem("acce_saved_phone");
+  if(savedPhone)el("acceLoginPhone").value=savedPhone;
+
+  if(localStorage.getItem("acce_auth_ok")==="1") location.replace("index.html");
+})();
+
+  (function(){
+    const inv=document.getElementById("acceInvite");
+    const btn=document.querySelector('button[onclick="acceDoRegister()"]');
+    if(!inv||!btn)return;
+    const sync=()=>btn.classList.toggle("acce-btn-on", inv.value.trim().length>0);
+    inv.addEventListener("input",sync);
+    inv.addEventListener("change",sync);
+    sync();
+  })();
+
+  (function(){
+    const ph=document.getElementById("acceLoginPhone");
+    const pw=document.getElementById("acceLoginPassword");
+    const btn=document.querySelector('button[onclick="acceDoLogin()"]');
+    if(!ph||!pw||!btn)return;
+    const sync=()=>btn.classList.toggle("acce-btn-on", ph.value.trim().length>0 && pw.value.length>0);
+    ["input","change"].forEach(e=>{ph.addEventListener(e,sync);pw.addEventListener(e,sync)});
+    sync();
+    setTimeout(sync,300);
+  })();
+</script>
+</body></html>
